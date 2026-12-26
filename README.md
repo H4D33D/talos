@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://h4d33d.github.io/talos/static/">Try The Live Browser Demo</a></b>
+  <b><a href="https://h4d33d.github.io/talos/static/" target="_blank" rel="noopener noreferrer">Try The Live Browser Demo</a></b>
 </p>
 
 ---
@@ -112,24 +112,6 @@ Sun position (location + time) ────────────────�
 - Unit tests cover the sensor rules, the sun maths, the Pi health readings and the lock.
 
 The full walkthrough is in [CODEBASE.md](CODEBASE.md).
-
-## Privacy & Your Files
-
-No accounts, no cloud. Everything stays on the Pi.
-
-```
-/opt/talos-dashboard/                    ← the program
-
-/var/lib/talos-dashboard/lock.json       ← your passcode (as a salted hash) and settings
-
-/var/backups/talos-dashboard/            ← a copy of the old version, saved by each update
-```
-
-- **Passcode:** never stored as you typed it. Only a salted PBKDF2-SHA256 hash is saved, in a file only the Talos service can read.
-- **Sensor data:** it stays on your home network, and the latest values are only kept in memory.
-- **Touches:** only the time of the last touch is tracked, so Talos knows when to return from Google Home.
-- **Pi controls:** restart, shut down and screen off run through one fixed helper that `sudo` allows for just those three actions, and the server refuses them while Talos is locked.
-- **What goes online:** Google Home, which uses your own Google login, and a ping to `1.1.1.1` every few seconds for the online indicator.
 
 ## Run It
 
